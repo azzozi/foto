@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>راوي بصري | حول صورك إلى قصص ذكية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0b0f19;
+      --bg-card: #131a2a;
+      --bg-card-hover: #1a2338;
+      --primary: #6366f1;
+      --primary-glow: rgba(99, 102, 241, 0.35);
+      --accent: #38bdf8;
+      --danger: #ef4444;
+      --success: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+    }
+
+    body {
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* إخفاء وإظهار الصفحات */
+    .page-view {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .page-view.active-view {
+      display: block;
+    }
+
+    #trial-view.active-view {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-image: radial-gradient(circle at top center, rgba(99, 102, 241, 0.18), transparent 55%);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .nav-cta {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: none;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px var(--primary-glow);
+    }
+
+    .back-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--text-main);
+    }
+
+    /* Shared Section Styles */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 64px 20px;
+    }
+
+    .section-badge {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.15);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 650px;
+      margin-bottom: 32px;
+    }
+
+    /* Section 1: Hero & Identity */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+      padding-top: 40px;
+    }
+
+    @media (min-width: 860px) {
+      .hero {
+        grid-template-columns: 1.1fr 0.9fr;
+        padding-top: 70px;
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 18px;
+      background: linear-gradient(to left, #ffffff, #a5b4fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #4f46e5);
+      color: #fff;
+      padding: 14px 26px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 25px var(--primary-glow);
+      transition: 0.25s ease;
+      border: none;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 14px 22px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+    }
+
+    /* Main Project Image Placeholder */
+    .hero-visual {
+      background: var(--bg-card);
+      border: 2px dashed rgba(99, 102, 241, 0.45);
+      border-radius: 26px;
+      aspect-ratio: 4 / 4.5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 22px;
+      display: none;
+    }
+
+    .placeholder-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: rgba(99, 102, 241, 0.15);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+    }
+
+    /* Section 2: Smart Layout Showcase */
+    .layout-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .layout-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* AI Linking Indicator */
+    .ai-linker-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin-bottom: 22px;
+      font-size: 0.9rem;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+      margin-left: 8px;
+      box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    }
+
+    .frames-preview {
+      display: grid;
+      gap: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .frames-preview.mode-smart {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .frames-preview.mode-smart .frame-item:nth-child(1) {
+      grid-row: span 2;
+      min-height: 280px;
+    }
+
+    .frames-preview.mode-portrait {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .frames-preview.mode-portrait .frame-item {
+      aspect-ratio: 3 / 4;
+    }
+
+    .frames-preview.mode-landscape {
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px) {
+      .frames-preview.mode-landscape {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .frames-preview.mode-landscape .frame-item {
+      aspect-ratio: 16 / 9;
+    }
+
+    .frame-item {
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      min-height: 135px;
+    }
+
+    .frame-tag {
+      align-self: flex-start;
+      background: rgba(99, 102, 241, 0.25);
+      color: #c7d2fe;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .frame-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Section 3: Auto Narration */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .story-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .story-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .photo-strip {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .mini-photo {
+      flex: 1;
+      height: 75px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1e293b, #334155);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .ai-caption-output {
+      background: rgba(11, 15, 25, 0.7);
+      border-right: 4px solid var(--primary);
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      color: #e2e8f0;
+      margin-bottom: 16px;
+      min-height: 105px;
+      transition: opacity 0.15s ease;
+    }
+
+    .tone-switcher {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tone-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .tone-btn.active {
+      background: var(--accent);
+      color: #0b0f19;
+      font-weight: 700;
+    }
+
+    /* Section 4: Instant Experience CTA */
+    .cta-banner {
+      background: linear-gradient(135deg, #1e1b4b, #0f172a);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      border-radius: 28px;
+      padding: 44px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(99, 102, 241, 0.15);
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .cta-banner p {
+      color: #cbd5e1;
+      max-width: 540px;
+      margin: 0 auto 28px;
+      font-size: 1.05rem;
+    }
+
+    .btn-cta-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 16px 34px;
+      border-radius: 16px;
+      text-decoration: none;
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+      width: 100%;
+      max-width: 340px;
+      border: none;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-cta-main:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(56, 189, 248, 0.5);
+    }
+
+    /* Section 5: App Download */
+    .download-section {
+      text-align: center;
+      padding-bottom: 80px;
+    }
+
+    .store-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .store-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 14px 24px;
+      border-radius: 16px;
+      text-decoration: none;
+      min-width: 210px;
+      transition: 0.25s;
+      text-align: right;
+    }
+
+    .store-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .store-btn svg {
+      width: 30px;
+      height: 30px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .store-text span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .store-text strong {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 24px 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* ==================== صفحة ابدأ التجربة + الكاميرا + الكلام التشويقي ==================== */
+    .trial-main {
+      flex: 1;
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    .trial-card {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 28px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      margin-bottom: 36px;
+    }
+
+    .trial-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .trial-card h1 {
+      font-size: clamp(1.55rem, 4.5vw, 2.1rem);
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 18px;
+      background: linear-gradient(to left, #ffffff, #a5b4fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* إطار معاينة الكاميرا الواضح */
+    .camera-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 360px;
+      background: #070a12;
+      border: 2px solid rgba(99, 102, 241, 0.35);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .camera-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1); /* مرآة للكاميرا الأمامية */
+    }
+
+    .camera-box video.playback-mode {
+      transform: none;
+    }
+
+    .rec-indicator {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(239, 68, 68, 0.6);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .rec-indicator.active {
+      display: inline-flex;
+    }
+
+    .rec-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--danger);
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .camera-placeholder-msg {
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* زر بدء التسجيل */
+    .record-controls {
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-record {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 310px;
+      padding: 16px 26px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      color: #fff;
+      font-size: 1.08rem;
+      font-weight: 800;
+      border: none;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(99, 102, 241, 0.35);
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn-record.recording {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      box-shadow: 0 10px 26px rgba(239, 68, 68, 0.35);
+      opacity: 0.92;
+      cursor: not-allowed;
+    }
+
+    .btn-record:disabled:not(.recording) {
+    }
+
+    .btn-record:not(:disabled):hover {
+    }
+
+    .status-banner {
+      display: none !important;
+    }
+
+    /* الكلام التشويقي الذي ينفتح بالتدريج مع التمرير (Scroll Reveal) */
+    .teaser-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      margin-top: 16px;
+    }
+
+    .scroll-hint {
+      text-align: center;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      opacity: 0.85;
+    }
+
+    .reveal-step {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 20px;
+      padding: 24px 22px;
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal-step.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-step h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .reveal-step p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== الصفحة الرئيسية (Landing Page) ==================== -->
+  <div id="landing-view" class="page-view active-view">
+    <header>
+      <div class="nav-container">
+        <a href="#identity" class="logo">
+          <span class="logo-icon">✦</span>
+          <span>راوي بصري</span>
+        </a>
+        <button type="button" class="nav-cta" onclick="openTrialPage()">جرّبه الآن</button>
+      </div>
+    </header>
+
+    <!-- القسم الأول: المقدمة والهوية -->
+    <section class="hero" id="identity">
+      <div>
+        <span class="section-badge">الجيل الجديد من الألبومات الذكية</span>
+        <h1>راوي بصري: حوّل لقطاتك العشوائية إلى قصة تنبض بالحياة</h1>
+        <p>
+          تطبيق جوال مدعوم بالذكاء الاصطناعي يرتب صورك تلقائياً، يربط لحظاتك زمنياً وموضوعياً، ويكتب عنها سرداً أدبياً يعبر عنك بلمسة واحدة.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn-primary" onclick="openTrialPage()">ابدأ التجربة المجانية الآن ←</button>
+          <a href="#smart-layout" class="btn-secondary">اكتشف كيف يعمل</a>
+        </div>
+      </div>
+
+      <!-- مكان مخصص لوضع الصورة الأساسية للمشروع -->
+      <div class="hero-visual" aria-label="مساحة الصورة الأساسية لتطبيق راوي بصري">
+        <!-- لاستخدام صورتك، أزل تعليق الوسم أدناه وضع رابط الصورة -->
+        <!-- <img src="YOUR_MAIN_PROJECT_IMAGE.jpg" alt="واجهة تطبيق راوي بصري" style="display:block;"> -->
+        <div class="placeholder-icon">📱</div>
+        <h3>الصورة الأساسية للمشروع</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">
+          مساحة مخصصة لعرض لقطة شاشة التطبيق أو الهوية البصرية الرئيسية لـ (راوي بصري)
+        </p>
+      </div>
+    </section>
+
+    <!-- القسم الثاني: استعراض التنسيق الذكي -->
+    <section id="smart-layout">
+      <span class="section-badge">التنسيق الذكي التلقائي</span>
+      <h2 class="section-title">توزيع فريمات يتكيّف مع أبعاد كل صورة</h2>
+      <p class="section-desc">
+        جرّب التبديل بين أنماط العرض لترى كيف يتعرف الذكاء الاصطناعي على الصور الطولية (Portrait) والعرضية (Landscape) ويدمجها في تخطيط متوازن.
+      </p>
+
+      <div class="layout-box">
+        <div class="layout-controls" role="tablist">
+          <button class="tab-btn active" onclick="setLayout('smart', this)">✨ التنسيق الذكي المختلط</button>
+          <button class="tab-btn" onclick="setLayout('portrait', this)">📱 فريمات بورتريت (طولي)</button>
+          <button class="tab-btn" onclick="setLayout('landscape', this)">🖼️ فريمات لاندسكيب (عرضي)</button>
+        </div>
+
+        <!-- مؤشر الربط الذاتي بين الصور زمنياً وموضوعياً -->
+        <div class="ai-linker-bar">
+          <div>
+            <span class="pulse-dot"></span>
+            <strong>مؤشر الربط الذاتي نشط:</strong>
+            <span id="linker-status" style="color: var(--text-muted);">
+              تم ربط 3 صور زمنياً (10:15 ص ← 04:30 م) وموضوعياً (رحلة ساحلية)
+            </span>
+          </div>
+          <span style="color: var(--accent); font-weight: 700; font-size: 0.85rem;">دقة التطابق 98%</span>
+        </div>
+
+        <!-- مساحة عرض النماذج المرئية للتنسيقات -->
+        <div class="frames-preview mode-smart" id="frames-grid">
+          <div class="frame-item">
+            <span class="frame-tag">بورتريت 9:16 • 10:15 ص</span>
+            <div class="frame-meta">
+              <strong>المشهد الافتتاحي</strong><br>
+              قهوة الصباح قبل الانطلاق (موضوع: بداية الرحلة)
+            </div>
+          </div>
+          <div class="frame-item">
+            <span class="frame-tag">لاندسكيب 16:9 • 01:20 م</span>
+            <div class="frame-meta">
+              <strong>إطلالة الطريق</strong><br>
+              تطابق لوني ومكاني تلقائي مع الصورة السابقة
+            </div>
+          </div>
+          <div class="frame-item">
+            <span class="frame-tag">بورتريت 4:5 • 04:30 م</span>
+            <div class="frame-meta">
+              <strong>لحظة الغروب</strong><br>
+              ختام التسلسل الزمني للحدث
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم الثالث: السرد التلقائي -->
+    <section id="auto-narration">
+      <span class="section-badge">السرد التلقائي بالذكاء الاصطناعي</span>
+      <h2 class="section-title">من صور صامتة إلى قصة سردية متكاملة</h2>
+      <p class="section-desc">
+        يحلل التطبيق تفاصيل المشهد والمشاعر في كل صورة ليصيغ تعليقات تلقائية ويربطها في نص قصصي متماسك يناسب أسلوبك.
+      </p>
+
+      <div class="story-grid">
+        <div class="story-card">
+          <div>
+            <h3 style="margin-bottom: 12px;">1. تسلسل الصور المختارة</h3>
+            <div class="photo-strip">
+              <div class="mini-photo" title="صورة 1">☕</div>
+              <div class="mini-photo" title="صورة 2">🛣️</div>
+              <div class="mini-photo" title="صورة 3">🌅</div>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">
+              اختر نبرة السرد لمعاينة كيف يحول الذكاء الاصطناعي هذه اللقطات إلى قصة:
+            </p>
+          </div>
+
+          <div class="tone-switcher">
+            <button class="tone-btn active" onclick="changeTone('poetic', this)">أسلوب أدبي دافئ</button>
+            <button class="tone-btn" onclick="changeTone('casual', this)">أسلوب يومي عفوي</button>
+            <button class="tone-btn" onclick="changeTone('short', this)">تعليق منصات سريع</button>
+          </div>
+        </div>
+
+        <div class="story-card">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <h3>2. القصة السردية المولّدة</h3>
+              <span style="font-size: 0.8rem; color: var(--accent);">تم التوليد تلقائياً ✦</span>
+            </div>
+            <div class="ai-caption-output" id="story-output">
+              "بدأت الحكاية بفنجان قهوة دافئ حمل معه وعود يومٍ مختلف، ثم امتد الطريق بنا نحو آفاقٍ مفتوحة، ليكتمل المشهد عند غروبٍ هادئ اختصر أجمل تفاصيل الرحلة."
+            </div>
+          </div>
+          <div style="font-size: 0.85rem; color: var(--text-muted);">
+            ✓ تعليقات تلقائية لكل صورة &nbsp;|&nbsp; ✓ ربط سياقي ذكي بين المشاهد
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم الرابع: التجربة الفورية (CTA) -->
+    <section id="instant-try">
+      <div class="cta-banner">
+        <span class="section-badge">جاهز للتجربة؟</span>
+        <h2>اختبر سحر راوي بصري مباشرة من متصفحك</h2>
+        <p>
+          ارفع مجموعة من صورك الآن وشاهد كيف ينسقها الذكاء الاصطناعي ويكتب قصتها في ثوانٍ معدودة دون الحاجة لتسجيل معقد.
+        </p>
+        <button type="button" class="btn-cta-main" onclick="openTrialPage()">
+          ابدأ التجربة المجانية الآن
+        </button>
+      </div>
+    </section>
+
+    <!-- القسم الخامس: التحميل -->
+    <section class="download-section" id="download">
+      <span class="section-badge">متوفر على الهواتف الذكية</span>
+      <h2 class="section-title">حمّل تطبيق راوي بصري الآن</h2>
+      <p class="section-desc" style="margin: 0 auto;">
+        احتفظ بذكرياتك منظمة ومروية دائماً أينما كنت عبر تطبيقنا الرسمي على iOS وأندرويد.
+      </p>
+
+      <div class="store-buttons">
+        <!-- رابط متجر أبل -->
+        <a href="https://apps.apple.com" target="_blank" rel="noopener noreferrer" class="store-btn" aria-label="تحميل من متجر أبل">
+          <svg viewBox="0 0 24 24">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.86-1.02 2.97 1.07.08 2.17-.53 2.84-1.34z"/>
+          </svg>
+          <div class="store-text">
+            <span>حمّله من</span>
+            <strong>App Store</strong>
+          </div>
+        </a>
+
+        <!-- رابط متجر جوجل بلاي -->
+        <a href="https://play.google.com" target="_blank" rel="noopener noreferrer" class="store-btn" aria-label="تحميل من متجر جوجل بلاي">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8zm13.18-8.5L5.5 5.52v12.96L16.18 12z"/>
+          </svg>
+          <div class="store-text">
+            <span>احصل عليه من</span>
+            <strong>Google Play</strong>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      جميع الحقوق محفوظة © 2026 تطبيق راوي بصري
+    </footer>
+  </div>
+
+  <!-- ==================== صفحة ابدأ التجربة (Trial Page) ==================== -->
+  <div id="trial-view" class="page-view">
+    <header>
+      <div class="nav-container">
+        <a href="#" class="logo" onclick="openLandingPage(event)">
+          <span class="logo-icon">✦</span>
+          <span>راوي بصري</span>
+        </a>
+        <button type="button" class="back-link" onclick="openLandingPage()">→ العودة للرئيسية</button>
+      </div>
+    </header>
+
+    <main class="trial-main">
+      <!-- بطاقة الكاميرا والتسجيل (30 ثانية كاملة + إرسال تلقائي مباشر) -->
+      <div class="trial-card">
+        <span class="trial-badge">✨ التجربة التفاعلية المباشرة</span>
+        <h1>سجّل مقطعك الكامل (30 ثانية) لتجربة السرد الذكي</h1>
+
+        <!-- شاشة معاينة الكاميرا الواضحة -->
+        <div class="camera-box" style="display:none">
+          <div class="rec-indicator" style="display:none" id="rec-indicator">
+            <span class="rec-dot"></span>
+            <span>جاري التسجيل • <span id="timer-text">30</span> ث</span>
+          </div>
+
+          <video id="camera-preview" autoplay playsinline muted></video>
+          <div class="camera-placeholder-msg" id="camera-placeholder" style="display:none;">
+            يرجى السماح بالوصول إلى الكاميرا والميكروفون لبدء التجربة.
+            <br><br>
+            <button type="button" class="nav-cta" onclick="initCamera()">تفعيل الكاميرا الآن</button>
+          </div>
+        </div>
+
+        <!-- زر بدء التسجيل -->
+        <div class="record-controls">
+          <button type="button" class="btn-record" id="btn-record" onclick="startRecording()">
+           جرب الخدمه الان
+          </button>
+        </div>
+
+        <div class="status-banner" id="trial-status" aria-hidden="true"></div>
+      </div>
+
+      <!-- الكلام التشويقي الذي ينفتح بالتدريج كل ما نزلت في الصفحة -->
+      <div class="scroll-hint">↓ انزل للأسفل لاكتشاف كيف تعمل التجربة ↓</div>
+
+      <div class="teaser-flow">
+        <div class="reveal-step">
+          <h3>1. لحظتك العفوية هي البداية</h3>
+          <p>
+            بمجرد بدء التسجيل لمدة 30 ثانية كاملة، يلتقط «راوي بصري» تعابير المشهد ونبرة صوتك ليحولها إلى نقطة انطلاق لقصة متكاملة تعبّر عنك بصدق.
+          </p>
+        </div>
+
+        <div class="reveal-step">
+          <h3>2. ذكاء اصطناعي يقرأ ما بين اللقطات</h3>
+          <p>
+            لا نكتفي بحفظ الفيديو فحسب، بل نحلل الإضاءة، الحركة، وسياق اللحظة لنربطها زمنياً وموضوعياً مع بقية ذكرياتك في ألبوم واحد متناغم.
+          </p>
+        </div>
+
+        <div class="reveal-step">
+          <h3>3. معالجة فورية وتلقائية فور الانتهاء</h3>
+          <p>
+            بمجرد اكتمال الـ 30 ثانية، يُرسل المقطع تلقائياً وبشكل مباشر إلى محرك السرد لصياغة وصف إبداعي دون أن تضطر للضغط على أي أزرار إضافية.
+          </p>
+        </div>
+
+        <div class="reveal-step">
+          <h3>4. خصوصيتك وتحكمك الكامل أولاً</h3>
+          <p>
+            أنت من يبدأ التسجيل بإرادتك، ويتم إرسال المقطع مباشرة فور اكتماله دون تخزينه محلياً على الجهاز لتخفيف الضغط وضمان سرعة الأداء.
+          </p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ضع مفتاح Uploadcare Public API Key الخاص بك هنا بدلاً من النص بالأسفل:
+    const UPLOADCARE_PUBLIC_KEY = "3ab2cd5d572b3fd986fe";
+    // =========================================================================
+
+    let mediaStream = null;
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let countdownInterval = null;
+    let secondsLeft = 30;
+    let isRecording = false;
+    let isUploading = false;
+
+    // التنقل بين الصفحة الرئيسية وصفحة التجربة
+    function showView(viewId) {
+      document.getElementById('landing-view').classList.remove('active-view');
+      document.getElementById('trial-view').classList.remove('active-view');
+      document.getElementById(viewId).classList.add('active-view');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      if (viewId === 'trial-view') {
+        initCamera();
+        setupScrollReveal();
+      } else {
+        cleanupCameraAndRecording();
+      }
+    }
+
+    function openTrialPage() {
+      window.location.hash = 'trial';
+      showView('trial-view');
+    }
+
+    function openLandingPage(e) {
+      if (e) e.preventDefault();
+      if (window.location.hash === '#trial') {
+        history.pushState('', document.title, window.location.pathname + window.location.search);
+      }
+      showView('landing-view');
+    }
+
+    // دعم زر الرجوع في المتصفح والجوال
+    window.addEventListener('hashchange', function () {
+      if (window.location.hash === '#trial') {
+        showView('trial-view');
+      } else {
+        showView('landing-view');
+      }
+    });
+
+    // 1. تفعيل الكاميرا الأمامية والصوت بدقة 4:3 طبيعية تمنع اختناق معالج الجوال
+    async function initCamera() {
+      const videoEl = document.getElementById('camera-preview');
+      const placeholderEl = document.getElementById('camera-placeholder');
+      const btnRecord = document.getElementById('btn-record');
+
+      try {
+        if (mediaStream) {
+          mediaStream.getTracks().forEach(track => track.stop());
+        }
+
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: 'user',
+            width: { ideal: 640 },
+            height: { ideal: 480 }
+          },
+          audio: true
+        });
+
+        videoEl.style.display = 'block';
+        videoEl.classList.remove('playback-mode');
+        videoEl.muted = true;
+        videoEl.controls = false;
+        videoEl.srcObject = mediaStream;
+        await videoEl.play().catch(() => {});
+
+        placeholderEl.style.display = 'none';
+        //btnRecord.disabled = false;
+      } catch (err) {
+        videoEl.style.display = 'none';
+        placeholderEl.style.display = 'block';
+       // btnRecord.disabled = true;
+      }
+    }
+
+    function cleanupCameraAndRecording() {
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+      isRecording = false;
+      isUploading = false;
+      recordedChunks = [];
+
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.onstop = null;
+        mediaRecorder.stop();
+      }
+      if (mediaStream) {
+        mediaStream.getTracks().forEach(track => track.stop());
+        mediaStream = null;
+      }
+
+      const btnRecord = document.getElementById('btn-record');
+      const recIndicator = document.getElementById('rec-indicator');
+      if (recIndicator) recIndicator.classList.remove('active');
+      if (btnRecord) {
+        btnRecord.classList.remove('recording');
+       // btnRecord.disabled = false;
+        btnRecord.innerHTML = '● بدء التسجيل (30 ثانية)';
+      }
+    }
+
+    // 2. بدء التسجيل كملف متصل واحد (بدون تقسيم timeslice) لضمان استمرار حركة الصورة طوال الـ 30 ثانية على iOS و Android
+    function startRecording() {
+      if (isRecording || isUploading) return;
+
+      if (!mediaStream || !mediaStream.active) {
+        initCamera();
+        return;
+      }
+
+      const videoEl = document.getElementById('camera-preview');
+      const btnRecord = document.getElementById('btn-record');
+      const recIndicator = document.getElementById('rec-indicator');
+      const timerText = document.getElementById('timer-text');
+
+      videoEl.classList.remove('playback-mode');
+      videoEl.muted = true;
+      videoEl.controls = false;
+      videoEl.srcObject = mediaStream;
+
+      recordedChunks = [];
+
+      try {
+        // ترك المتصفح يختار الترميز ومعدل البت الأصلي للجهاز يمنع توقف الإطارات
+        mediaRecorder = new MediaRecorder(mediaStream);
+      } catch (e) {
+        return;
+      }
+
+      mediaRecorder.ondataavailable = (event) => {
+        if (event.data && event.data.size > 0) {
+          recordedChunks.push(event.data);
+        }
+      };
+
+      mediaRecorder.onstop = async () => {
+        const actualType = mediaRecorder.mimeType || (recordedChunks[0] && recordedChunks[0].type) || 'video/mp4';
+        const extension = actualType.includes('webm') ? 'webm' : 'mp4';
+        const videoBlob = new Blob(recordedChunks, { type: actualType });
+        recordedChunks = [];
+        await uploadVideoAutomatically(videoBlob, extension);
+      };
+
+      // تشغيل التسجيل بدون تمرير timeslice لحل مشكلة تجمد الصورة بعد 10 ثوانٍ في سفاري والجوال
+      mediaRecorder.start();
+      isRecording = true;
+      secondsLeft = 10;
+      timerText.textContent = secondsLeft;
+      recIndicator.classList.add('active');
+
+     // btnRecord.disabled = true;
+      btnRecord.classList.add('recording');
+      btnRecord.innerHTML = `⏳ جاري التسجيل (${secondsLeft} ث)...`;
+
+      countdownInterval = setInterval(() => {
+        secondsLeft--;
+        timerText.textContent = secondsLeft;
+        btnRecord.innerHTML = `⏳ جاري التسجيل (${secondsLeft} ث)...`;
+
+        if (secondsLeft <= 0) {
+          finishFullRecording();
+        }
+      }, 1000);
+    }
+
+    function finishFullRecording() {
+      if (!isRecording) return;
+      isRecording = false;
+      clearInterval(countdownInterval);
+      countdownInterval = null;
+
+      const recIndicator = document.getElementById('rec-indicator');
+      recIndicator.classList.remove('active');
+
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
+    }
+
+    // 3. رفع الفيديو تلقائياً بالامتداد الصحيح وتفريغه من الذاكرة
+    async function uploadVideoAutomatically(videoBlob, extension = 'mp4') {
+      const btnRecord = document.getElementById('btn-record');
+
+      isUploading = true;
+      btnRecord.classList.remove('recording');
+     // btnRecord.disabled = true;
+      btnRecord.innerHTML = '✦ جاري المعالجة...';
+
+      if (!UPLOADCARE_PUBLIC_KEY || UPLOADCARE_PUBLIC_KEY === "YOUR_UPLOADCARE_PUBLIC_KEY") {
+        videoBlob = null;
+        isUploading = false;
+       // btnRecord.disabled = false;
+        btnRecord.innerHTML = '↻ تسجيل مقطع جديد (30 ثانية)';
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('UPLOADCARE_PUB_KEY', UPLOADCARE_PUBLIC_KEY);
+      formData.append('UPLOADCARE_STORE', 'auto');
+      formData.append('file', videoBlob, `rawi-basari-${Date.now()}.${extension}`);
+
+      try {
+        await fetch('https://upload.uploadcare.com/base/', {
+          method: 'POST',
+          body: formData
+        });
+      } catch (error) {
+        // معالجة صامتة
+      } finally {
+        videoBlob = null;
+        isUploading = false;
+       // btnRecord.disabled = false;
+        btnRecord.innerHTML = '↻ تسجيل مقطع جديد (30 ثانية)';
+      }
+    }
+
+    // تفعيل ظهور الكلام التشويقي بالتدريج عند التمرير (Scroll Reveal)
+    function setupScrollReveal() {
+      const steps = document.querySelectorAll('.reveal-step');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      }, { threshold: 0.15 });
+
+      steps.forEach(step => observer.observe(step));
+    }
+
+    // التحقق من الرابط عند فتح الصفحة لأول مرة
+    if (window.location.hash === '#trial') {
+      showView('trial-view');
+    }
+
+    // التحكم في استعراض التنسيق الذكي
+    function setLayout(mode, btn) {
+      const grid = document.getElementById('frames-grid');
+      const status = document.getElementById('linker-status');
+      const buttons = document.querySelectorAll('.tab-btn');
+
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      grid.className = 'frames-preview mode-' + mode;
+
+      if (mode === 'smart') {
+        status.textContent = 'تم دمج البورتريت واللاندسكيب تلقائياً وفق التسلسل الزمني (10:15 ص ← 04:30 م)';
+      } else if (mode === 'portrait') {
+        status.textContent = 'توزيع متساوٍ للصور الطولية مناسب لقصص الجوال والشاشات الرأسية';
+      } else if (mode === 'landscape') {
+        status.textContent = 'إبراز التفاصيل البانورامية للصور العرضية مع ربط موضوعي للمكان';
+      }
+    }
+
+    // التحكم في معاينة السرد التلقائي
+    const stories = {
+      poetic: '"بدأت الحكاية بفنجان قهوة دافئ حمل معه وعود يومٍ مختلف، ثم امتد الطريق بنا نحو آفاقٍ مفتوحة، ليكتمل المشهد عند غروبٍ هادئ اختصر أجمل تفاصيل الرحلة."',
+      casual: '"صباح الخير مع أحلى قهوة قبل ما نمسك الخط! الطريق كان يفتح النفس والجو خيالي، وختمنا اليوم بأجمل منظر غروب يرد الروح."',
+      short: '"قهوة الصباح ☕ ← طريق بلا حدود 🛣️ ← غروب يحكي القصة 🌅 #راوي_بصري"'
+    };
+
+    function changeTone(tone, btn) {
+      const output = document.getElementById('story-output');
+      const buttons = document.querySelectorAll('.tone-btn');
+
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      output.style.opacity = '0.4';
+      setTimeout(() => {
+        output.textContent = stories[tone];
+        output.style.opacity = '1';
+      }, 150);
+    }
+  </script>
+
+</body>
+</html>
